@@ -1,0 +1,31 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kripalu Birthday Surprise//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:kripalu-rr-overnight-jun2026@piotr
+DTSTAMP:20260527T120000Z
+DTSTART;VALUE=DATE:20260601
+DTEND;VALUE=DATE:20260604
+SUMMARY:Kripalu R&R Overnight Retreat 🌿
+LOCATION:Kripalu Center for Yoga & Health, 57 Interlaken Rd, Stockbridge, MA 01262
+ORGANIZER;CN=Piotr:mailto:kocikpiotr87@gmail.com
+ATTENDEE;CN=Jennifer;ROLE=REQ-PARTICIPANT;PARTSTAT=NEEDS-ACTION;RSVP=TRUE:mailto:jschumacherkocik@gmail.com
+ATTENDEE;CN=Piotr;ROLE=OPT-PARTICIPANT;PARTSTAT=ACCEPTED:mailto:kocikpiotr87@gmail.com
+DESCRIPTION:A birthday escape to Kripalu — rest\, restore & renew.\n\nProgram: R&R Overnight - Summer Midweek Special\nRoom Type: Standard - 2 Twin\nArrival: Monday\, June 1\, 2026\nDeparture: Thursday\, June 4\, 2026\nNumber of Nights: 3\nGuest: Jennifer\n\nArrival Guide: https://kripalu.org/visit/planning-your-visit/pre-arrival\n\nHave a very lovely stay — and we can't wait to welcome you back and celebrate your Birthday!!\n\nLove\, Piotr\, Zoe & Louisa
+URL:https://kripalu.org/visit/planning-your-visit/pre-arrival
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Kripalu retreat in 2 days — pack your softest things 🌿
+TRIGGER:-P2D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Kripalu retreat tomorrow — your escape awaits ✿
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

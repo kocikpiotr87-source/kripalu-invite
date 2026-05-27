@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Surprise Awaits — Kripalu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sage:#7fa896;
+    --sage-deep:#4f7d6e;
+    --mist:#cfe3dd;
+    --sea:#6fa3b0;
+    --sea-deep:#3f7480;
+    --cream:#f6f4ec;
+    --ink:#2f4843;
+    --gold:#c9a86a;
+    --ember:#d9683f;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:'Jost',sans-serif;
+    background:linear-gradient(160deg,#e8f1 ed 0%,#d7e8e3 40%,#cfe0e4 100%);
+    background:linear-gradient(160deg,#e8f1ed 0%,#d7e8e3 45%,#cfe0e4 100%);
+    color:var(--ink);
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px 16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .card{
+    position:relative;
+    width:100%;
+    max-width:440px;
+    background:var(--cream);
+    border-radius:26px;
+    overflow:hidden;
+    box-shadow:0 30px 70px -25px rgba(47,72,67,.45),0 0 0 1px rgba(255,255,255,.6) inset;
+    animation:rise 1.1s cubic-bezier(.19,1,.22,1) both;
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(30px) scale(.98);}to{opacity:1;transform:none;}}
+
+  /* soft watercolor blobs */
+  .blob{position:absolute;border-radius:50%;filter:blur(34px);opacity:.5;pointer-events:none;}
+  .blob.a{width:230px;height:230px;background:var(--mist);top:-70px;right:-60px;}
+  .blob.b{width:200px;height:200px;background:#bcdcd6;bottom:-60px;left:-70px;opacity:.55;}
+  .blob.c{width:140px;height:140px;background:#e8a988;top:40%;left:-50px;opacity:.32;}
+
+  .inner{position:relative;z-index:2;padding:46px 34px 38px;text-align:center;}
+
+  .eyebrow{
+    font-size:12px;letter-spacing:.42em;text-transform:uppercase;
+    color:var(--sea-deep);font-weight:500;
+    opacity:0;animation:fade .8s ease .35s forwards;
+  }
+  .leaf{
+    margin:18px auto 6px;width:46px;height:1px;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent);
+    position:relative;opacity:0;animation:fade .8s ease .45s forwards;
+  }
+  .leaf::after{
+    content:"✿";position:absolute;top:-12px;left:50%;transform:translateX(-50%);
+    color:var(--ember);font-size:15px;
+  }
+  h1{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:600;
+    font-size:42px;
+    line-height:1.08;
+    color:var(--sage-deep);
+    margin:14px 0 6px;
+    opacity:0;animation:fade 1s ease .55s forwards;
+  }
+  h1 em{font-style:italic;color:var(--sea-deep);}
+  .sub{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;font-size:20px;color:var(--ink);
+    opacity:0;animation:fade 1s ease .7s forwards;
+  }
+  .greeting{
+    margin-top:26px;font-size:15.5px;line-height:1.7;color:var(--ink);
+    opacity:0;animation:fade 1s ease .85s forwards;
+  }
+  .greeting strong{color:var(--sage-deep);font-weight:500;}
+
+  .detailcard{
+    margin:28px 0 8px;
+    background:linear-gradient(160deg,#ffffff,#f0f5f1);
+    border:1px solid rgba(127,168,150,.25);
+    border-radius:18px;
+    padding:24px 22px;
+    text-align:left;
+    box-shadow:0 10px 30px -18px rgba(47,72,67,.4);
+    opacity:0;animation:fade 1s ease 1s forwards;
+  }
+  .detailcard h2{
+    font-family:'Cormorant Garamond',serif;
+    font-size:23px;font-weight:600;color:var(--sea-deep);
+    text-align:center;margin-bottom:4px;
+  }
+  .place{
+    text-align:center;font-size:11px;letter-spacing:.28em;text-transform:uppercase;
+    color:var(--sage);margin-bottom:18px;
+  }
+  .row{
+    display:flex;justify-content:space-between;align-items:baseline;
+    padding:9px 0;border-bottom:1px dashed rgba(127,168,150,.3);
+    font-size:14.5px;
+  }
+  .row:last-child{border-bottom:none;}
+  .row .k{color:var(--sage);letter-spacing:.04em;font-size:12.5px;text-transform:uppercase;}
+  .row .v{color:var(--ink);font-weight:500;text-align:right;}
+  .row .v.big{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--sage-deep);font-weight:600;}
+
+  .message{
+    margin-top:26px;font-family:'Cormorant Garamond',serif;
+    font-style:italic;font-size:20px;line-height:1.5;color:var(--sage-deep);
+    opacity:0;animation:fade 1s ease 1.15s forwards;
+  }
+  .bday{font-style:normal;font-weight:600;letter-spacing:.02em;color:var(--ember);text-transform:uppercase;font-size:18px;}
+  .signoff{display:block;margin-top:16px;font-size:18px;color:var(--sage-deep);}
+
+  .guide{
+    display:inline-flex;align-items:center;gap:8px;
+    margin-top:28px;padding:13px 26px;
+    background:linear-gradient(135deg,var(--ember),#c4502f);
+    color:#fff;text-decoration:none;border-radius:40px;
+    font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;
+    box-shadow:0 12px 26px -12px rgba(196,80,47,.7);
+    transition:transform .25s ease,box-shadow .25s ease;
+    opacity:0;animation:fade 1s ease 1.25s forwards;
+  }
+  .guide:hover{transform:translateY(-2px);box-shadow:0 16px 32px -12px rgba(196,80,47,.8);}
+  .guide::before{content:"❀";font-size:13px;}
+
+  .footnote{
+    margin-top:30px;padding-top:18px;border-top:1px solid rgba(127,168,150,.25);
+    font-size:11px;line-height:1.7;color:#9bb0aa;letter-spacing:.02em;
+    opacity:0;animation:fade 1s ease 1.3s forwards;
+  }
+  .footnote .label{text-transform:uppercase;letter-spacing:.2em;color:var(--sage);font-size:9.5px;display:block;margin-bottom:5px;}
+
+  @keyframes fade{to{opacity:1;}}
+
+  /* ===== ambient nature scene ===== */
+  .scene{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;}
+
+  /* gentle hills at the base */
+  .hill{position:absolute;left:-10%;width:120%;border-radius:50%;opacity:.55;}
+  .hill.h1{height:130px;bottom:-90px;background:radial-gradient(ellipse at 50% 100%,#bcd9c9,transparent 70%);}
+  .hill.h2{height:160px;bottom:-110px;background:radial-gradient(ellipse at 40% 100%,#a9cdc0,transparent 72%);opacity:.45;}
+
+  /* swaying trees */
+  .tree{position:absolute;bottom:18px;transform-origin:bottom center;opacity:0;animation:treeIn 1.2s ease forwards;}
+  .tree.t1{left:14px;animation-delay:.4s;}
+  .tree.t2{right:16px;animation-delay:.6s;}
+  .tree .trunk{width:4px;height:26px;background:#9c7a55;margin:0 auto;border-radius:2px;}
+  .tree .canopy{font-size:34px;line-height:1;animation:sway 6s ease-in-out infinite;transform-origin:bottom center;}
+  .tree.t2 .canopy{animation-duration:7.2s;animation-delay:-2s;font-size:30px;}
+  @keyframes treeIn{from{opacity:0;transform:translateY(14px);}to{opacity:.85;transform:none;}}
+  @keyframes sway{0%,100%{transform:rotate(-3deg);}50%{transform:rotate(3deg);}}
+
+  /* drifting birds */
+  .bird{position:absolute;font-size:13px;color:#5f7d77;opacity:0;animation:flyAcross linear infinite;}
+  .bird.b1{top:70px;animation-duration:17s;animation-delay:1.4s;}
+  .bird.b2{top:96px;animation-duration:21s;animation-delay:5s;font-size:11px;}
+  .bird.b3{top:54px;animation-duration:24s;animation-delay:9s;font-size:10px;}
+  @keyframes flyAcross{
+    0%{transform:translateX(-40px) translateY(0);opacity:0;}
+    8%{opacity:.7;}
+    50%{transform:translateX(230px) translateY(-12px);}
+    92%{opacity:.7;}
+    100%{transform:translateX(480px) translateY(4px);opacity:0;}
+  }
+
+  /* a slow sun glow */
+  .sun{position:absolute;top:26px;right:34px;width:54px;height:54px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,221,150,.85),rgba(255,221,150,0) 70%);
+    animation:pulse 7s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{transform:scale(1);opacity:.7;}50%{transform:scale(1.12);opacity:.95;}}
+
+  /* falling leaves / petals */
+  .petal{position:absolute;top:-16px;font-size:12px;opacity:0;animation:fall linear infinite;}
+  .petal.p1{left:22%;animation-duration:11s;animation-delay:2s;color:#d9a06a;}
+  .petal.p2{left:58%;animation-duration:14s;animation-delay:6s;color:#cdb07e;}
+  .petal.p3{left:78%;animation-duration:12.5s;animation-delay:9s;color:#bcae84;}
+  @keyframes fall{
+    0%{transform:translateY(-16px) rotate(0);opacity:0;}
+    10%{opacity:.8;}
+    90%{opacity:.6;}
+    100%{transform:translateY(560px) rotate(320deg);opacity:0;}
+  }
+
+  @media(prefers-reduced-motion:reduce){
+    .tree .canopy,.bird,.sun,.petal{animation:none;}
+    .bird,.petal{opacity:.5;}
+  }
+
+  /* calendar button */
+  .cal{
+    display:inline-flex;align-items:center;gap:9px;
+    margin-top:14px;padding:13px 26px;
+    background:#fff;color:var(--sage-deep);text-decoration:none;
+    border:1.5px solid var(--sage);border-radius:40px;
+    font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;
+    box-shadow:0 10px 24px -14px rgba(79,125,110,.7);
+    transition:transform .25s ease,box-shadow .25s ease,background .25s ease;
+    opacity:0;animation:fade 1s ease 1.35s forwards;
+  }
+  .cal:hover{transform:translateY(-2px);background:#f0f7f3;box-shadow:0 16px 30px -14px rgba(79,125,110,.8);}
+  .cal::before{content:"📅";font-size:14px;}
+  .cal-note{
+    margin-top:9px;font-size:10.5px;color:#9bb0aa;letter-spacing:.02em;
+    opacity:0;animation:fade 1s ease 1.4s forwards;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="blob a"></div>
+    <div class="blob b"></div>
+    <div class="blob c"></div>
+    <div class="scene" aria-hidden="true">
+      <div class="sun"></div>
+      <div class="hill h2"></div>
+      <div class="hill h1"></div>
+      <div class="bird b1">𓅪</div>
+      <div class="bird b2">𓅪</div>
+      <div class="bird b3">𓅪</div>
+      <div class="petal p1">❧</div>
+      <div class="petal p2">✿</div>
+      <div class="petal p3">❀</div>
+      <div class="tree t1"><div class="canopy">🌲</div><div class="trunk"></div></div>
+      <div class="tree t2"><div class="canopy">🌳</div><div class="trunk"></div></div>
+    </div>
+    <div class="inner">
+      <div class="eyebrow">A Surprise Awaits</div>
+      <div class="leaf"></div>
+      <h1>Rest, Restore<br><em>& Renew</em></h1>
+      <div class="sub">a birthday escape to Kripalu</div>
+
+      <p class="greeting">
+        Dear <strong>Jennifer</strong>,<br>
+        Pack your softest things and an open heart — you're going on a retreat.
+        Three quiet days in the Berkshires, just for you.
+      </p>
+
+      <div class="detailcard">
+        <h2>R&amp;R Overnight</h2>
+        <div class="place">Summer Midweek Special · Kripalu</div>
+        <div class="row"><span class="k">Arrival</span><span class="v big">Mon · June 1, 2026</span></div>
+        <div class="row"><span class="k">Departure</span><span class="v big">Thu · June 4, 2026</span></div>
+        <div class="row"><span class="k">Nights</span><span class="v">3</span></div>
+        <div class="row"><span class="k">Room</span><span class="v">Standard · 2 Twin</span></div>
+        <div class="row"><span class="k">Guest</span><span class="v">You, beautifully</span></div>
+      </div>
+
+      <p class="message">
+        Have a very lovely stay —<br>
+        and we can't wait to welcome you back<br>
+        and celebrate your <span class="bday">Birthday!!</span>
+        <span class="signoff">Love, Piotr, Zoe &amp; Louisa</span>
+      </p>
+
+      <a class="guide" href="https://kripalu.org/visit/planning-your-visit/pre-arrival" target="_blank" rel="noopener">Your Arrival Guide</a>
+
+      <br>
+      <a class="cal" download="kripalu_retreat.ics" href="data:text/calendar;base64,QkVHSU46VkNBTEVOREFSClZFUlNJT046Mi4wClBST0RJRDotLy9LcmlwYWx1IEJpcnRoZGF5IFN1cnByaXNlLy9FTgpDQUxTQ0FMRTpHUkVHT1JJQU4KTUVUSE9EOlBVQkxJU0gKQkVHSU46VkVWRU5UClVJRDprcmlwYWx1LXJyLW92ZXJuaWdodC1qdW4yMDI2QHBpb3RyCkRUU1RBTVA6MjAyNjA1MjdUMTIwMDAwWgpEVFNUQVJUO1ZBTFVFPURBVEU6MjAyNjA2MDEKRFRFTkQ7VkFMVUU9REFURToyMDI2MDYwNApTVU1NQVJZOktyaXBhbHUgUiZSIE92ZXJuaWdodCBSZXRyZWF0IPCfjL8KTE9DQVRJT046S3JpcGFsdSBDZW50ZXIgZm9yIFlvZ2EgJiBIZWFsdGgsIDU3IEludGVybGFrZW4gUmQsIFN0b2NrYnJpZGdlLCBNQSAwMTI2MgpPUkdBTklaRVI7Q049UGlvdHI6bWFpbHRvOmtvY2lrcGlvdHI4N0BnbWFpbC5jb20KQVRURU5ERUU7Q049SmVubmlmZXI7Uk9MRT1SRVEtUEFSVElDSVBBTlQ7UEFSVFNUQVQ9TkVFRFMtQUNUSU9OO1JTVlA9VFJVRTptYWlsdG86anNjaHVtYWNoZXJrb2Npa0BnbWFpbC5jb20KQVRURU5ERUU7Q049UGlvdHI7Uk9MRT1PUFQtUEFSVElDSVBBTlQ7UEFSVFNUQVQ9QUNDRVBURUQ6bWFpbHRvOmtvY2lrcGlvdHI4N0BnbWFpbC5jb20KREVTQ1JJUFRJT046QSBiaXJ0aGRheSBlc2NhcGUgdG8gS3JpcGFsdSDigJQgcmVzdFwsIHJlc3RvcmUgJiByZW5ldy5cblxuUHJvZ3JhbTogUiZSIE92ZXJuaWdodCAtIFN1bW1lciBNaWR3ZWVrIFNwZWNpYWxcblJvb20gVHlwZTogU3RhbmRhcmQgLSAyIFR3aW5cbkFycml2YWw6IE1vbmRheVwsIEp1bmUgMVwsIDIwMjZcbkRlcGFydHVyZTogVGh1cnNkYXlcLCBKdW5lIDRcLCAyMDI2XG5OdW1iZXIgb2YgTmlnaHRzOiAzXG5HdWVzdDogSmVubmlmZXJcblxuQXJyaXZhbCBHdWlkZTogaHR0cHM6Ly9rcmlwYWx1Lm9yZy92aXNpdC9wbGFubmluZy15b3VyLXZpc2l0L3ByZS1hcnJpdmFsXG5cbkhhdmUgYSB2ZXJ5IGxvdmVseSBzdGF5IOKAlCBhbmQgd2UgY2FuJ3Qgd2FpdCB0byB3ZWxjb21lIHlvdSBiYWNrIGFuZCBjZWxlYnJhdGUgeW91ciBCaXJ0aGRheSEhXG5cbkxvdmVcLCBQaW90clwsIFpvZSAmIExvdWlzYQpVUkw6aHR0cHM6Ly9rcmlwYWx1Lm9yZy92aXNpdC9wbGFubmluZy15b3VyLXZpc2l0L3ByZS1hcnJpdmFsClNUQVRVUzpDT05GSVJNRUQKVFJBTlNQOlRSQU5TUEFSRU5UCkJFR0lOOlZBTEFSTQpBQ1RJT046RElTUExBWQpERVNDUklQVElPTjpLcmlwYWx1IHJldHJlYXQgaW4gMiBkYXlzIOKAlCBwYWNrIHlvdXIgc29mdGVzdCB0aGluZ3Mg8J+MvwpUUklHR0VSOi1QMkQKRU5EOlZBTEFSTQpCRUdJTjpWQUxBUk0KQUNUSU9OOkRJU1BMQVkKREVTQ1JJUFRJT046S3JpcGFsdSByZXRyZWF0IHRvbW9ycm93IOKAlCB5b3VyIGVzY2FwZSBhd2FpdHMg4py/ClRSSUdHRVI6LVAxRApFTkQ6VkFMQVJNCkVORDpWRVZFTlQKRU5EOlZDQUxFTkRBUgo=">Add to Calendar</a>
+      <div class="cal-note">Tap to save the dates · reminders set for 2 &amp; 1 days before</div>
+
+      <div class="footnote">
+        <span class="label">For our records</span>
+        Confirmation #456738 &nbsp;·&nbsp; Confirmation #456739<br>
+        (One reservation will be cancelled — duplicate booking.)
+      </div>
+    </div>
+  </div>
+</body>
+</html>
